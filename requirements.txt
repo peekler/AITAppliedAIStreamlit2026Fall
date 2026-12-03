@@ -1,0 +1,6 @@
+streamlit>=1.60
+ollama>=0.4
+openai>=1.50
+pydantic>=2.7
+python-dotenv>=1.0
+pandas>=2.2
