@@ -25,5 +25,5 @@ if prompt := st.chat_input("Ask something"):
 
     # 3. stream the answer and keep it
     with st.chat_message("assistant"):
-        answer = st.write_stream(stream(st.session_state.messages))
+        answer = st.write_stream(stream(st.session_state.messages, provider="gemini"))
     st.session_state.messages.append({"role": "assistant", "content": answer})
