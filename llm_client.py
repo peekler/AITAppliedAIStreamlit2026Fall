@@ -43,7 +43,7 @@ def make_client(provider: str) -> OpenAI:
     return OpenAI(base_url=cfg["base_url"], api_key=cfg["api_key"])
 
 
-def chat(messages: list[dict], provider: str = "ollama", model: str | None = None,
+def chat(messages: list[dict], provider: str = "gemini", model: str | None = None,
          temperature: float = 0.7) -> str:
     client = make_client(provider)
     model = model or PROVIDERS[provider]["model"]
@@ -56,7 +56,7 @@ def chat(messages: list[dict], provider: str = "ollama", model: str | None = Non
     return response.choices[0].message.content
 
 
-def stream(messages: list[dict], provider: str = "ollama", model: str | None = None,
+def stream(messages: list[dict], provider: str = "gemini", model: str | None = None,
            temperature: float = 0.7) -> Iterator[str]:
     """Yields text pieces; logs the call when the stream ends."""
     client = make_client(provider)
